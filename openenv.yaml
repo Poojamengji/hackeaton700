@@ -1,0 +1,44 @@
+# OpenEnv Configuration for Patent Claim Scope Analyzer
+version: "1.0"
+name: "patent-claim-analyzer"
+description: "Analyze patent claim scope and infringement"
+entrypoint: "node server.ts"
+env_vars:
+  - PORT: 3000
+
+tasks:
+  - id: "easy-claim-id"
+    name: "Identify Independent Claims"
+    difficulty: "easy"
+    description: "Identify the number of independent claims in a smart toaster patent."
+  
+  - id: "medium-limitation-extraction"
+    name: "Extract Claim Limitations"
+    difficulty: "medium"
+    description: "Extract the key technical limitations from a foldable smartphone patent claim."
+
+  - id: "hard-infringement-analysis"
+    name: "Infringement Analysis"
+    difficulty: "hard"
+    description: "Perform a full infringement analysis for a blockchain voting system."
+
+observation_space:
+  type: "object"
+  properties:
+    document_text:
+      type: "string"
+    task_description:
+      type: "string"
+    history:
+      type: "array"
+      items:
+        type: "string"
+
+action_space:
+  type: "object"
+  properties:
+    action_type:
+      type: "string"
+      enum: ["identify_claims", "extract_limitations", "analyze_infringement"]
+    payload:
+      type: "object"
